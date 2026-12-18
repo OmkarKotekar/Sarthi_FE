@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "https://sarthi-be.onrender.com/api/:path*",
+      },
+    ];
+  },
   experimental: {
     agentFeedback: true,
   },

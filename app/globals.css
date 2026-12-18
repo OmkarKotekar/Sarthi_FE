@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f6f3ec;
+  --surface: #fffefa;
+  --surface-elevated: #eeeae1;
+  --foreground: #19231e;
+  --muted: #69746b;
+  --accent: #98743e;
+  --accent-hover: #79592f;
+  --border: #e3ded2;
+  --badge-success: #166534;
+  --badge-warning: #854d0e;
+  --badge-danger: #9f1239;
+  --badge-info: #075985;
 }
 
 @theme inline {
@@ -14,9 +25,52 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --background: #101512;
+    --surface: #1a211c;
+    --surface-elevated: #222a23;
+    --foreground: #f3f1e9;
+    --muted: #abb3a9;
+    --accent: #d2b26e;
+    --accent-hover: #e2c987;
+    --border: #323a32;
+    --badge-success: #83e0af;
+    --badge-warning: #ffd071;
+    --badge-danger: #ff9eae;
+    --badge-info: #8ed3ff;
   }
+}
+
+.ui-theme[data-ui-theme="light"] {
+  color-scheme: light;
+  --background: #f5f7f6;
+  --surface: #ffffff;
+  --surface-elevated: #edf2ef;
+  --foreground: #18231e;
+  --muted: #64736b;
+  --accent: #16765b;
+  --accent-hover: #105c46;
+  --border: #dce5df;
+  --badge-success: #166534;
+  --badge-warning: #854d0e;
+  --badge-danger: #9f1239;
+  --badge-info: #075985;
+}
+
+.ui-theme[data-ui-theme="dark"] {
+  color-scheme: dark;
+  --background: #0e1512;
+  --surface: #151e19;
+  --surface-elevated: #202b25;
+  --foreground: #eef4f0;
+  --muted: #a6b4ab;
+  --accent: #62c79d;
+  --accent-hover: #84dbb6;
+  --border: #2c3932;
+  --badge-success: #83e0af;
+  --badge-warning: #ffd071;
+  --badge-danger: #ff9eae;
+  --badge-info: #8ed3ff;
 }
 
 body {
