@@ -5,6 +5,7 @@ import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Calendar } from "@/components/ui/Calender";
 import { Input } from "@/components/ui/Input";
+import { useUiTheme } from "@/components/ThemeProvider";
 import { ComponentLibraryShowcase } from "./ComponentLibraryShowcase";
 
 const buttonCode = `import { Button } from "@/components/ui/Button";
@@ -119,12 +120,11 @@ function SectionHeading({
 export default function UiDocumentationPage() {
     const [buttonMessage, setButtonMessage] = useState("");
     const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-    const [theme, setTheme] = useState<"light" | "dark">("light");
+    const { theme, setTheme } = useUiTheme();
 
     return (
         <div
-            data-ui-theme={theme}
-            className="ui-theme min-h-screen bg-background text-foreground transition-colors duration-300"
+            className="min-h-screen bg-background text-foreground transition-colors duration-300"
         >
             <header className="sticky top-0 z-20 border-b border-(--border) bg-(--background)/90 backdrop-blur-xl">
                 <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">

@@ -7,10 +7,11 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { FormField } from "@/components/ui/forms";
 import { Switch } from "@/components/ui/primitives";
+import { useUiTheme } from "@/components/ThemeProvider";
 
 export function LoginForm() {
     const [notice, setNotice] = useState("");
-    const [theme, setTheme] = useState<"light" | "dark">("light");
+    const { theme, setTheme } = useUiTheme();
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -19,8 +20,7 @@ export function LoginForm() {
 
     return (
         <main
-            data-ui-theme={theme}
-            className="ui-theme min-h-dvh bg-background text-foreground transition-colors duration-300"
+            className="min-h-dvh bg-background text-foreground transition-colors duration-300"
         >
             <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col items-center justify-center gap-3 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5">
                 <div className="flex w-full max-w-5xl justify-end">
