@@ -2,55 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-    useEffect,
-    useRef,
-    useState,
-    type ChangeEvent,
-    type FormEvent,
-} from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { FormField } from "@/components/ui/forms";
 import { Switch } from "@/components/ui/primitives";
-import { useUiTheme } from "@/components/ThemeProvider";
+import { useRegisterForm } from "@/hooks/useRegisterForm";
 
 export function RegisterForm() {
-    const [notice, setNotice] = useState("");
-    const { theme, setTheme } = useUiTheme();
-    const [profilePicture, setProfilePicture] = useState<File | null>(null);
-    const [profilePicturePreview, setProfilePicturePreview] = useState<string | null>(null);
-    const profilePicturePreviewRef = useRef<string | null>(null);
-
-    useEffect(() => {
-        return () => {
-            if (profilePicturePreviewRef.current) {
-                URL.revokeObjectURL(profilePicturePreviewRef.current);
-            }
-        };
-    }, []);
-
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        setNotice("Registration is not connected yet. Please check back soon.");
-    }
-
-    function handleProfilePictureChange(
-        event: ChangeEvent<HTMLInputElement>,
-    ) {
-        const selectedFile = event.target.files?.[0] ?? null;
-
-        if (profilePicturePreviewRef.current) {
-            URL.revokeObjectURL(profilePicturePreviewRef.current);
-        }
-
-        const previewUrl = selectedFile
-            ? URL.createObjectURL(selectedFile)
-            : null;
-        profilePicturePreviewRef.current = previewUrl;
-        setProfilePicture(selectedFile);
-        setProfilePicturePreview(previewUrl);
-    }
+    const {
+        notice,
+        theme,
+        profilePicture,
+        profilePicturePreview,
+        handleSubmit,
+        handleProfilePictureChange,
+        handleDarkModeChange,
+    } = useRegisterForm();
 
     return (
         <main
@@ -74,9 +41,7 @@ export function RegisterForm() {
                     </Link>
                     <Switch
                         checked={theme === "dark"}
-                        onCheckedChange={(isDark) =>
-                            setTheme(isDark ? "dark" : "light")
-                        }
+                        onCheckedChange={handleDarkModeChange}
                         label="Dark mode"
                     />
                 </div>

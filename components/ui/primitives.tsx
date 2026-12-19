@@ -3,13 +3,13 @@
 import Image from "next/image";
 import {
     forwardRef,
-    useState,
     type HTMLAttributes,
     type     InputHTMLAttributes,
     type LabelHTMLAttributes,
     type SelectHTMLAttributes,
     type TextareaHTMLAttributes,
 } from "react";
+import { useAvatar } from "@/hooks/usePrimitives";
 
 const fieldClassName =
     "w-full rounded-xl border border-(--border) bg-(--surface) px-3.5 py-2.5 text-sm text-foreground placeholder:text-(--muted) outline-none transition focus-visible:border-(--accent) focus-visible:ring-2 focus-visible:ring-(--accent) disabled:cursor-not-allowed disabled:opacity-60";
@@ -179,7 +179,7 @@ export function Avatar({
     size = "md",
     className = "",
 }: AvatarProps) {
-    const [failedSrc, setFailedSrc] = useState<string>();
+    const { failedSrc, setFailedSrc } = useAvatar();
     const initials = name
         .trim()
         .split(/\s+/)

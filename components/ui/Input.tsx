@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useInput } from "@/hooks/useInput";
 import { Calendar } from "./Calender";
 
 export interface InputProps {
@@ -16,29 +16,6 @@ export interface InputProps {
 const fieldClassName =
     "w-full rounded-xl border border-(--border) bg-(--surface) px-3.5 py-2.5 text-sm text-foreground placeholder:text-(--muted) outline-none transition focus-visible:border-(--accent) focus-visible:ring-2 focus-visible:ring-(--accent)";
 
-function formatDateInput(date: Date) {
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    return `${day}/${month}/${date.getFullYear()}`;
-}
-
-function parseDateInput(value: string) {
-    const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
-    if (!match) return undefined;
-
-    const [, day, month, year] = match.map(Number);
-    const date = new Date(year, month - 1, day);
-    if (
-        date.getFullYear() !== year ||
-        date.getMonth() !== month - 1 ||
-        date.getDate() !== day
-    ) {
-        return undefined;
-    }
-
-    return date;
-}
-
 export function Input({
     placeholder,
     type,
@@ -48,28 +25,20 @@ export function Input({
     autoComplete,
     required,
 }: InputProps) {
-    const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-    const [dateValue, setDateValue] = useState("");
-    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-    const dateInputContainerRef = useRef<HTMLDivElement>(null);
-    const calendarId = useId();
-
-    useEffect(() => {
-        if (!isCalendarOpen) return;
-
-        function handlePointerDown(event: PointerEvent) {
-            if (
-                event.target instanceof Node &&
-                !dateInputContainerRef.current?.contains(event.target)
-            ) {
-                setIsCalendarOpen(false);
-            }
-        }
-
-        document.addEventListener("pointerdown", handlePointerDown);
-        return () =>
-            document.removeEventListener("pointerdown", handlePointerDown);
-    }, [isCalendarOpen]);
+    const {
+        isPasswordVisible,
+        dateValue,
+        isCalendarOpen,
+        dateInputContainerRef,
+        calendarId,
+        parsedDate,
+        togglePasswordVisibility,
+        handleDateChange,
+        toggleCalendar,
+        selectDate,
+        openCalendar,
+        closeCalendar,
+    } = useInput();
 
     if (type === "text") {
         return (
@@ -99,7 +68,7 @@ export function Input({
                 />
                 <button
                     type="button"
-                    onClick={() => setIsPasswordVisible(!isPasswordVisible)}
+                    onClick={togglePasswordVisibility}
                     aria-label={isPasswordVisible ? "Hide password" : "Show password"}
                     aria-pressed={isPasswordVisible}
                     className="absolute inset-y-0 right-0 flex items-center px-3 text-(--muted) hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
@@ -183,20 +152,12 @@ export function Input({
     }
 
     if (type === "date") {
-        const formatDate = (value: string) => {
-            const digits = value.replace(/\D/g, "").slice(0, 8);
-
-            if (digits.length <= 2) return digits;
-            if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-            return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-        };
-
         return (
             <div
                 ref={dateInputContainerRef}
                 className="relative inline-block w-fit"
                 onKeyDown={(event) => {
-                    if (event.key === "Escape") setIsCalendarOpen(false);
+                    if (event.key === "Escape") closeCalendar();
                 }}
             >
                 <input
@@ -205,10 +166,8 @@ export function Input({
                     type="text"
                     inputMode="numeric"
                     value={dateValue}
-                    onFocus={() => setIsCalendarOpen(true)}
-                    onChange={(event) =>
-                        setDateValue(formatDate(event.target.value))
-                    }
+                    onFocus={openCalendar}
+                    onChange={(event) => handleDateChange(event.target.value)}
                     maxLength={10}
                     pattern="\d{2}/\d{2}/\d{4}"
                     placeholder="dd/mm/yyyy"
@@ -224,9 +183,7 @@ export function Input({
                     aria-label="Toggle calendar"
                     aria-expanded={isCalendarOpen}
                     aria-controls={calendarId}
-                    onClick={() =>
-                        setIsCalendarOpen((isOpen) => !isOpen)
-                    }
+                    onClick={toggleCalendar}
                     className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 transition-colors hover:text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
                 >
                     <svg
@@ -260,13 +217,8 @@ export function Input({
                         className="absolute left-0 top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)]"
                     >
                         <Calendar
-                            value={parseDateInput(dateValue) ?? null}
-                            onChange={(date) => {
-                                setDateValue(
-                                    date ? formatDateInput(date) : "",
-                                );
-                                setIsCalendarOpen(false);
-                            }}
+                            value={parsedDate ?? null}
+                            onChange={selectDate}
                             showDatePicker={false}
                         />
                     </div>

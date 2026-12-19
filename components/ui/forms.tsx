@@ -2,14 +2,12 @@
 
 import {
     useId,
-    useState,
-    type ChangeEvent,
     type HTMLAttributes,
     type InputHTMLAttributes,
-    type KeyboardEvent,
     type ReactNode,
 } from "react";
 import { Label } from "./primitives";
+import { useFileUpload, usePasswordInput, useTabs } from "@/hooks/useForms";
 
 export interface FormFieldProps {
     label: string;
@@ -93,7 +91,7 @@ export function PasswordInput({
     className = "",
     ...props
 }: PasswordInputProps) {
-    const [visible, setVisible] = useState(false);
+    const { visible, toggleVisible } = usePasswordInput();
 
     return (
         <div className="relative">
@@ -106,7 +104,7 @@ export function PasswordInput({
                 type="button"
                 aria-label={visible ? "Hide password" : "Show password"}
                 aria-pressed={visible}
-                onClick={() => setVisible((current) => !current)}
+                onClick={toggleVisible}
                 className="absolute inset-y-0 right-0 inline-flex items-center px-3 text-(--muted) hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
             >
                 {visible ? "Hide" : "Show"}
@@ -181,36 +179,23 @@ export function FileUpload({
     disabled = false,
     className = "",
 }: FileUploadProps) {
-    const inputId = useId();
-    const [fileNames, setFileNames] = useState<string[]>([]);
-    const [isDragging, setIsDragging] = useState(false);
-
-    function selectFiles(files: FileList | null) {
-        const selectedFiles = Array.from(files ?? []);
-        setFileNames(selectedFiles.map((file) => file.name));
-        onFilesSelected?.(selectedFiles);
-    }
-
-    function handleChange(event: ChangeEvent<HTMLInputElement>) {
-        selectFiles(event.target.files);
-    }
+    const {
+        inputId,
+        fileNames,
+        isDragging,
+        handleChange,
+        handleDragOver,
+        handleDragLeave,
+        handleDrop,
+    } = useFileUpload(onFilesSelected);
 
     return (
         <div className={className}>
             <label
                 htmlFor={inputId}
-                onDragOver={(event) => {
-                    if (!disabled) {
-                        event.preventDefault();
-                        setIsDragging(true);
-                    }
-                }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={(event) => {
-                    event.preventDefault();
-                    setIsDragging(false);
-                    if (!disabled) selectFiles(event.dataTransfer.files);
-                }}
+                onDragOver={(event) => handleDragOver(event, disabled)}
+                onDragLeave={handleDragLeave}
+                onDrop={(event) => handleDrop(event, disabled)}
                 className={`flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-5 py-6 text-center transition-colors ${
                     isDragging
                         ? "border-(--accent) bg-(--surface-elevated)"
@@ -342,50 +327,8 @@ export function Tabs({
     onValueChange,
     className = "",
 }: TabsProps) {
-    const tabsId = useId();
-    const [internalValue, setInternalValue] = useState(
-        defaultValue ?? items[0]?.value ?? "",
-    );
-    const selectedValue = value ?? internalValue;
-    const selectedTab = items.find((item) => item.value === selectedValue);
-
-    function selectTab(nextValue: string) {
-        setInternalValue(nextValue);
-        onValueChange?.(nextValue);
-    }
-
-    function handleKeyDown(
-        event: KeyboardEvent<HTMLButtonElement>,
-        currentIndex: number,
-    ) {
-        const enabledItems = items
-            .map((item, index) => ({ item, index }))
-            .filter(({ item }) => !item.disabled);
-        if (enabledItems.length === 0) return;
-
-        const position = enabledItems.findIndex(
-            ({ index }) => index === currentIndex,
-        );
-        let nextPosition = position;
-        if (event.key === "ArrowRight") {
-            nextPosition = (position + 1) % enabledItems.length;
-        } else if (event.key === "ArrowLeft") {
-            nextPosition = (position - 1 + enabledItems.length) % enabledItems.length;
-        } else if (event.key === "Home") {
-            nextPosition = 0;
-        } else if (event.key === "End") {
-            nextPosition = enabledItems.length - 1;
-        } else {
-            return;
-        }
-
-        event.preventDefault();
-        const nextItem = enabledItems[nextPosition];
-        selectTab(nextItem.item.value);
-        event.currentTarget.parentElement
-            ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-            [nextItem.index]?.focus();
-    }
+    const { tabsId, selectedValue, selectedTab, selectTab, handleKeyDown } =
+        useTabs(items, defaultValue, value, onValueChange);
 
     return (
         <div className={className}>

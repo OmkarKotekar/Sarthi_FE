@@ -2,21 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { FormField } from "@/components/ui/forms";
 import { Switch } from "@/components/ui/primitives";
-import { useUiTheme } from "@/components/ThemeProvider";
+import { useLoginForm } from "@/hooks/useLoginForm";
 
 export function LoginForm() {
-    const [notice, setNotice] = useState("");
-    const { theme, setTheme } = useUiTheme();
-
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        setNotice("Sign-in is not connected yet. Please check back soon.");
-    }
+    const { notice, theme, handleSubmit, handleDarkModeChange } =
+        useLoginForm();
 
     return (
         <main
@@ -40,9 +34,7 @@ export function LoginForm() {
                     </Link>
                     <Switch
                         checked={theme === "dark"}
-                        onCheckedChange={(isDark) =>
-                            setTheme(isDark ? "dark" : "light")
-                        }
+                        onCheckedChange={handleDarkModeChange}
                         label="Dark mode"
                     />
                 </div>

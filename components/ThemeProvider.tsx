@@ -3,45 +3,19 @@
 import {
     createContext,
     useContext,
-    useSyncExternalStore,
     type ReactNode,
 } from "react";
-
-type Theme = "light" | "dark";
+import { useThemeProvider, type Theme } from "@/hooks/useThemeProvider";
 
 interface ThemeContextValue {
     theme: Theme;
     setTheme: (theme: Theme) => void;
 }
 
-const themeStorageKey = "sarthi-ui-theme";
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const themeListeners = new Set<() => void>();
-
-function subscribeToTheme(listener: () => void) {
-    themeListeners.add(listener);
-    return () => themeListeners.delete(listener);
-}
-
-function getThemeSnapshot(): Theme {
-    return sessionStorage.getItem(themeStorageKey) === "dark" ? "dark" : "light";
-}
-
-function getServerThemeSnapshot(): Theme {
-    return "light";
-}
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-    const theme = useSyncExternalStore(
-        subscribeToTheme,
-        getThemeSnapshot,
-        getServerThemeSnapshot,
-    );
-
-    function setTheme(nextTheme: Theme) {
-        sessionStorage.setItem(themeStorageKey, nextTheme);
-        themeListeners.forEach((listener) => listener());
-    }
+    const { theme, setTheme } = useThemeProvider();
 
     return (
         <ThemeContext.Provider value={{ theme, setTheme }}>

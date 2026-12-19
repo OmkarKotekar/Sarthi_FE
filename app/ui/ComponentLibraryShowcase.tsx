@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
+import { useComponentLibraryShowcase } from "@/hooks/useComponentLibraryShowcase";
 import {
     ActivityFeed,
     Alert,
@@ -90,16 +91,28 @@ function PhaseHeading({
 }
 
 export function ComponentLibraryShowcase() {
-    const [marketingEnabled, setMarketingEnabled] = useState(true);
-    const [selectedPlan, setSelectedPlan] = useState("team");
-    const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-    const [activeWorkspace, setActiveWorkspace] = useState("studio");
-    const [selectedTab, setSelectedTab] = useState("overview");
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-    const [toastMessage, setToastMessage] = useState("");
-    const [isUnread, setIsUnread] = useState(true);
-    const [lastComment, setLastComment] = useState("");
+    const {
+        marketingEnabled,
+        setMarketingEnabled,
+        selectedPlan,
+        setSelectedPlan,
+        selectedDate,
+        setSelectedDate,
+        activeWorkspace,
+        setActiveWorkspace,
+        selectedTab,
+        setSelectedTab,
+        isModalOpen,
+        setIsModalOpen,
+        isDrawerOpen,
+        setIsDrawerOpen,
+        toastMessage,
+        setToastMessage,
+        isUnread,
+        setIsUnread,
+        lastComment,
+        setLastComment,
+    } = useComponentLibraryShowcase();
 
     const workspaces: Workspace[] = [
         {

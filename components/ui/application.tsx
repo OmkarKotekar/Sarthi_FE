@@ -1,12 +1,10 @@
 "use client";
 
 import {
-    useEffect,
     useId,
-    useRef,
-    useState,
     type ReactNode,
 } from "react";
+import { useDropdownMenu, useModal } from "@/hooks/useApplication";
 
 export interface NavigationItem {
     label: string;
@@ -106,33 +104,15 @@ export function Modal({
     className = "",
     placement = "center",
 }: ModalProps) {
-    const dialogRef = useRef<HTMLDialogElement>(null);
-    const titleId = useId();
-
-    useEffect(() => {
-        const dialog = dialogRef.current;
-        if (!dialog) return;
-
-        if (open && !dialog.open) {
-            dialog.showModal();
-        } else if (!open && dialog.open) {
-            dialog.close();
-        }
-    }, [open, onClose]);
+    const { dialogRef, titleId, handleCancel, handleClick } =
+        useModal(open, onClose);
 
     return (
         <dialog
             ref={dialogRef}
             aria-labelledby={titleId}
-            onCancel={(event) => {
-                event.preventDefault();
-                onClose();
-            }}
-            onClick={(event) => {
-                if (event.target === event.currentTarget) {
-                    onClose();
-                }
-            }}
+            onCancel={handleCancel}
+            onClick={handleClick}
             className={`w-[calc(100%-2rem)] rounded-2xl border border-(--border) bg-(--surface) p-0 text-foreground shadow-2xl backdrop:bg-black/50 ${modalPlacements[placement]} ${className}`}
         >
             <div className="flex items-center justify-between gap-4 border-b border-(--border) px-5 py-4">
@@ -178,41 +158,27 @@ export function DropdownMenu({
     items,
     className = "",
 }: DropdownMenuProps) {
-    const [open, setOpen] = useState(false);
-    const rootRef = useRef<HTMLDivElement>(null);
-    const menuId = useId();
-
-    useEffect(() => {
-        if (!open) return;
-
-        function closeOnOutsideClick(event: PointerEvent) {
-            if (
-                event.target instanceof Node &&
-                !rootRef.current?.contains(event.target)
-            ) {
-                setOpen(false);
-            }
-        }
-
-        document.addEventListener("pointerdown", closeOnOutsideClick);
-        return () =>
-            document.removeEventListener("pointerdown", closeOnOutsideClick);
-    }, [open]);
+    const {
+        open,
+        rootRef,
+        menuId,
+        toggleOpen,
+        closeMenu,
+        handleKeyDown,
+    } = useDropdownMenu();
 
     return (
         <div
             ref={rootRef}
             className={`relative inline-block ${className}`}
-            onKeyDown={(event) => {
-                if (event.key === "Escape") setOpen(false);
-            }}
+            onKeyDown={handleKeyDown}
         >
             <button
                 type="button"
                 aria-haspopup="menu"
                 aria-expanded={open}
                 aria-controls={menuId}
-                onClick={() => setOpen((current) => !current)}
+                onClick={toggleOpen}
                 className="inline-flex items-center gap-2 rounded-xl border border-(--border) bg-(--surface) px-3.5 py-2.5 text-sm font-medium text-foreground hover:bg-(--surface-elevated) focus-visible:outline-2 focus-visible:outline-(--accent)"
             >
                 {label}
@@ -232,7 +198,7 @@ export function DropdownMenu({
                             disabled={item.disabled}
                             onClick={() => {
                                 item.onSelect();
-                                setOpen(false);
+                                closeMenu();
                             }}
                             className="block w-full rounded-lg px-3 py-2 text-left text-sm text-foreground hover:bg-(--surface-elevated) focus-visible:outline-2 focus-visible:outline-(--accent) disabled:cursor-not-allowed disabled:opacity-50"
                         >

@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/Button";
 import { Calendar } from "@/components/ui/Calender";
 import { Input } from "@/components/ui/Input";
-import { useUiTheme } from "@/components/ThemeProvider";
+import { useCodeExample, useUiDocumentationPage } from "@/hooks/useUiPage";
 import { ComponentLibraryShowcase } from "./ComponentLibraryShowcase";
 
 const buttonCode = `import { Button } from "@/components/ui/Button";
@@ -57,16 +57,7 @@ export function ProfileDetails() {
 }`;
 
 function CodeExample({ title, code }: { title: string; code: string }) {
-    const [copyMessage, setCopyMessage] = useState("");
-
-    async function copyCode() {
-        try {
-            await navigator.clipboard.writeText(code);
-            setCopyMessage("Copied");
-        } catch {
-            setCopyMessage("Could not copy code");
-        }
-    }
+    const { copyMessage, copyCode } = useCodeExample();
 
     return (
         <div className="overflow-hidden rounded-3xl border border-(--border) bg-[#171c19] text-[#f3f1e9]">
@@ -81,7 +72,7 @@ function CodeExample({ title, code }: { title: string; code: string }) {
                     </span>
                     <button
                         type="button"
-                        onClick={copyCode}
+                        onClick={() => copyCode(code)}
                         className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
                     >
                         Copy
@@ -118,9 +109,15 @@ function SectionHeading({
 }
 
 export default function UiDocumentationPage() {
-    const [buttonMessage, setButtonMessage] = useState("");
-    const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-    const { theme, setTheme } = useUiTheme();
+    const {
+        buttonMessage,
+        setButtonMessage,
+        selectedDate,
+        setSelectedDate,
+        theme,
+        setLightTheme,
+        setDarkTheme,
+    } = useUiDocumentationPage();
 
     return (
         <div
@@ -171,7 +168,7 @@ export default function UiDocumentationPage() {
                             <button
                                 type="button"
                                 aria-pressed={theme === "light"}
-                                onClick={() => setTheme("light")}
+                                onClick={setLightTheme}
                                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) ${
                                     theme === "light"
                                         ? "bg-(--surface-elevated) text-foreground"
@@ -203,7 +200,7 @@ export default function UiDocumentationPage() {
                             <button
                                 type="button"
                                 aria-pressed={theme === "dark"}
-                                onClick={() => setTheme("dark")}
+                                onClick={setDarkTheme}
                                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) ${
                                     theme === "dark"
                                         ? "bg-(--surface-elevated) text-foreground"

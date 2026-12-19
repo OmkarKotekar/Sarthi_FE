@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
 import { Avatar, Badge, Card, type BadgeVariant } from "./primitives";
 import { Select, Textarea } from "./primitives";
+import { useCommentBox } from "@/hooks/useSarthi";
 
 export interface Workspace {
     id: string;
@@ -227,22 +227,15 @@ export function CommentBox({
     placeholder?: string;
     className?: string;
 }) {
-    const [comment, setComment] = useState("");
-
-    function submitComment(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const trimmedComment = comment.trim();
-        if (!trimmedComment) return;
-        onSubmit(trimmedComment);
-        setComment("");
-    }
+    const { comment, submitComment, handleCommentChange } =
+        useCommentBox(onSubmit);
 
     return (
         <form onSubmit={submitComment} className={`space-y-3 ${className}`}>
             <Textarea
                 aria-label="Comment"
                 value={comment}
-                onChange={(event) => setComment(event.target.value)}
+                onChange={(event) => handleCommentChange(event.target.value)}
                 placeholder={placeholder}
                 rows={3}
             />
