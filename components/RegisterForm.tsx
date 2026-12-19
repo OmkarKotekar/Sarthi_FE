@@ -57,7 +57,21 @@ export function RegisterForm() {
             className="min-h-dvh bg-background text-foreground transition-colors duration-300"
         >
             <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col items-center justify-center gap-3 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5">
-                <div className="flex w-full max-w-5xl justify-end">
+                <div className="flex w-full max-w-5xl items-center justify-between md:justify-end">
+                    <Link
+                        href="/"
+                        aria-label="SARTHI home"
+                        className="inline-flex rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent) md:hidden"
+                    >
+                        <Image
+                            src="/sarthi-logo-v2.png"
+                            alt="SARTHI — One platform. Everything in sync."
+                            width={1152}
+                            height={768}
+                            sizes="112px"
+                            className="h-auto w-28"
+                        />
+                    </Link>
                     <Switch
                         checked={theme === "dark"}
                         onCheckedChange={(isDark) =>

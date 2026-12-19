@@ -22,8 +22,22 @@ export function LoginForm() {
         <main
             className="min-h-dvh bg-background text-foreground transition-colors duration-300"
         >
-            <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col items-center justify-center gap-3 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5">
-                <div className="flex w-full max-w-5xl justify-end">
+            <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col items-center justify-center gap-3 px-4 py-4 sm:px-8 sm:py-3">
+                <div className="flex w-full max-w-5xl items-center justify-between md:justify-end">
+                    <Link
+                        href="/"
+                        aria-label="SARTHI home"
+                        className="inline-flex rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent) md:hidden"
+                    >
+                        <Image
+                            src="/sarthi-logo-v2.png"
+                            alt="SARTHI — One platform. Everything in sync."
+                            width={1152}
+                            height={768}
+                            sizes="112px"
+                            className="h-auto w-28"
+                        />
+                    </Link>
                     <Switch
                         checked={theme === "dark"}
                         onCheckedChange={(isDark) =>
@@ -75,7 +89,7 @@ export function LoginForm() {
                         </p>
                     </aside>
 
-                    <div className="flex items-center justify-center px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-10">
+                    <div className="flex items-center justify-center px-5 py-5 sm:px-8 sm:py-6 lg:px-8 lg:py-5">
                         <div className="w-full max-w-md">
                             <p className="text-sm font-medium text-(--accent)">
                                 Your space is waiting
@@ -87,10 +101,30 @@ export function LoginForm() {
                                 Enter your email and password to continue.
                             </p>
 
-                            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                            <form
+                                onSubmit={handleSubmit}
+                                className="mt-4 grid grid-cols-1 gap-y-3 md:grid-cols-2 md:gap-x-4"
+                            >
+                                <FormField
+                                    label="Username"
+                                    htmlFor="username"
+                                    className="min-w-0"
+                                >
+                                    <Input
+                                        id="username"
+                                        name="username"
+                                        type="text"
+                                        autoComplete="username"
+                                        placeholder="Enter your username"
+                                        required
+                                        className="w-full min-w-0 px-3 py-2.5"
+                                    />
+                                </FormField>
+
                                 <FormField
                                     label="Email address"
                                     htmlFor="email"
+                                    className="min-w-0"
                                 >
                                     <Input
                                         id="email"
@@ -99,13 +133,30 @@ export function LoginForm() {
                                         autoComplete="email"
                                         placeholder="you@example.com"
                                         required
-                                        className="w-full px-4 py-3"
+                                        className="w-full min-w-0 px-3 py-2.5"
+                                    />
+                                </FormField>
+
+                                <FormField
+                                    label="Mobile Number"
+                                    htmlFor="mobile"
+                                    className="min-w-0"
+                                >
+                                    <Input
+                                        id="mobile"
+                                        name="mobile"
+                                        type="tel"
+                                        autoComplete="tel"
+                                        placeholder="Enter your mobile number"
+                                        required
+                                        className="w-full min-w-0 px-3 py-2.5"
                                     />
                                 </FormField>
 
                                 <FormField
                                     label="Password"
                                     htmlFor="password"
+                                    className="min-w-0"
                                 >
                                     <Input
                                         id="password"
@@ -114,13 +165,13 @@ export function LoginForm() {
                                         autoComplete="current-password"
                                         placeholder="Enter your password"
                                         required
-                                        className="w-full px-4 py-3"
+                                        className="w-full min-w-0 px-3 py-2.5"
                                     />
                                 </FormField>
 
                                 <Button
                                     type="submit"
-                                    className="inline-flex w-full items-center justify-center rounded-xl bg-(--accent) px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-(--accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
+                                    className="md:col-span-2 inline-flex w-full items-center justify-center rounded-xl bg-(--accent) px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-(--accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
                                 >
                                     Sign in
                                 </Button>
@@ -128,14 +179,14 @@ export function LoginForm() {
                                 {notice && (
                                     <p
                                         aria-live="polite"
-                                        className="text-center text-sm text-(--muted)"
+                                        className="md:col-span-2 text-center text-sm text-(--muted)"
                                     >
                                         {notice}
                                     </p>
                                 )}
                             </form>
 
-                            <p className="mt-4 text-center text-sm text-(--muted)">
+                            <p className="mt-3 text-center text-sm text-(--muted)">
                                 New to SARTHI?{" "}
                                 <Link
                                     href="/register"

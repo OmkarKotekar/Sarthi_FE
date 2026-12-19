@@ -155,6 +155,13 @@ export function Input({
                 placeholder={placeholder}
                 autoComplete={autoComplete}
                 required={required}
+                pattern="[0-9+() -]*"
+                onChange={(event) => {
+                    event.currentTarget.value = event.currentTarget.value.replace(
+                        /[^0-9+() -]/g,
+                        "",
+                    );
+                }}
                 className={className || fieldClassName}
             />
         );
