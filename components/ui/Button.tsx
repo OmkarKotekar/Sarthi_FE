@@ -1,12 +1,14 @@
 export  interface ButtonProps {
     children: React.ReactNode;
-    onClick: () => void;
+    onClick?: () => void;
     className?: string;
+    type?: "button" | "submit" | "reset";
 };
 
-export function Button({ children, onClick, className }: ButtonProps) {
+export function Button({ children, onClick, className, type }: ButtonProps) {
     return (
         <button
+            type={type}
             onClick={onClick}
             className={className || "px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"}
         >

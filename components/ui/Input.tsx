@@ -7,7 +7,14 @@ export interface InputProps {
     placeholder: string;
     type: string;
     className?: string;
+    id?: string;
+    name?: string;
+    autoComplete?: string;
+    required?: boolean;
 };
+
+const fieldClassName =
+    "w-full rounded-xl border border-(--border) bg-(--surface) px-3.5 py-2.5 text-sm text-foreground placeholder:text-(--muted) outline-none transition focus-visible:border-(--accent) focus-visible:ring-2 focus-visible:ring-(--accent)";
 
 function formatDateInput(date: Date) {
     const day = String(date.getDate()).padStart(2, "0");
@@ -32,7 +39,15 @@ function parseDateInput(value: string) {
     return date;
 }
 
-export function Input({ placeholder, type, className }: InputProps) {
+export function Input({
+    placeholder,
+    type,
+    className,
+    id,
+    name,
+    autoComplete,
+    required,
+}: InputProps) {
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
     const [dateValue, setDateValue] = useState("");
     const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -59,9 +74,13 @@ export function Input({ placeholder, type, className }: InputProps) {
     if (type === "text") {
         return (
             <input
+                id={id}
+                name={name}
                 type={type}
                 placeholder={placeholder}
-                className={className || "border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"}
+                autoComplete={autoComplete}
+                required={required}
+                className={className || fieldClassName}
             />
         );
     }
@@ -70,16 +89,20 @@ export function Input({ placeholder, type, className }: InputProps) {
         return (
             <div className="relative w-fit">
                 <input
+                    id={id}
+                    name={name}
                     type={isPasswordVisible ? "text" : "password"}
                     placeholder={placeholder}
-                    className={`${className || "border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"} pr-10`}
+                    autoComplete={autoComplete}
+                    required={required}
+                    className={`${className || fieldClassName} pr-10`}
                 />
                 <button
                     type="button"
                     onClick={() => setIsPasswordVisible(!isPasswordVisible)}
                     aria-label={isPasswordVisible ? "Hide password" : "Show password"}
                     aria-pressed={isPasswordVisible}
-                    className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700"
+                    className="absolute inset-y-0 right-0 flex items-center px-3 text-(--muted) hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
                 >
                     <svg
                         aria-hidden="true"
@@ -111,9 +134,13 @@ export function Input({ placeholder, type, className }: InputProps) {
     if (type === "email") {
         return (
             <input
+                id={id}
+                name={name}
                 type={type}
                 placeholder={placeholder}
-                className={className || "border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"}
+                autoComplete={autoComplete}
+                required={required}
+                className={className || fieldClassName}
             />
         );
     }
@@ -121,10 +148,14 @@ export function Input({ placeholder, type, className }: InputProps) {
     if (type === "tel") {
         return (
             <input
+                id={id}
+                name={name}
                 type={type}
                 inputMode="tel"
                 placeholder={placeholder}
-                className={className || "border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"}
+                autoComplete={autoComplete}
+                required={required}
+                className={className || fieldClassName}
             />
         );
     }
@@ -132,10 +163,14 @@ export function Input({ placeholder, type, className }: InputProps) {
     if (type === "number") {
         return (
             <input
+                id={id}
+                name={name}
                 type={type}
                 placeholder={placeholder}
+                autoComplete={autoComplete}
+                required={required}
                 onWheel={(event) => event.currentTarget.blur()}
-                className={`${className || "border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+                className={`${className || fieldClassName} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
             />
         );
     }
@@ -158,6 +193,8 @@ export function Input({ placeholder, type, className }: InputProps) {
                 }}
             >
                 <input
+                    id={id}
+                    name={name}
                     type="text"
                     inputMode="numeric"
                     value={dateValue}
@@ -168,10 +205,12 @@ export function Input({ placeholder, type, className }: InputProps) {
                     maxLength={10}
                     pattern="\d{2}/\d{2}/\d{4}"
                     placeholder="dd/mm/yyyy"
+                    autoComplete={autoComplete}
+                    required={required}
                     aria-label={placeholder}
                     aria-haspopup="dialog"
                     aria-controls={calendarId}
-                    className={`${className || "min-w-52 rounded border border-gray-300 py-2 px-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"} pr-12`}
+                    className={`${className || `min-w-52 ${fieldClassName}`} pr-12`}
                 />
                 <button
                     type="button"
