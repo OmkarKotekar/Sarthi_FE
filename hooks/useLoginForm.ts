@@ -1,15 +1,32 @@
-"use client";
-
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { useUiTheme } from "@/components/ThemeProvider";
+import { login } from "@/api/Auth.api";
+import { LoginRequest } from "@/types/Auth";
 
 export function useLoginForm() {
+    const router = useRouter();
     const [notice, setNotice] = useState("");
     const { theme, setTheme } = useUiTheme();
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        setNotice("Sign-in is not connected yet. Please check back soon.");
+
+        const formData = new FormData(event.currentTarget);
+        const data: LoginRequest = {
+            userName: String(formData.get("username") ?? ""),
+            email: String(formData.get("email") ?? ""),
+            mobile: String(formData.get("mobile") ?? ""),
+            password: String(formData.get("password") ?? ""),
+        };
+
+        try {
+            await login(data);
+            router.replace("/dashboard");
+        } catch (error) {
+            console.error(error);
+            setNotice("Login failed. Please check your credentials.");
+        }
     }
 
     function handleDarkModeChange(isDark: boolean) {

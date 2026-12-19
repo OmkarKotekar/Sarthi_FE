@@ -1,12 +1,16 @@
 import type { NextConfig } from "next";
 
+const apiBaseUrl = (
+  process.env.API_BASE_URL ?? "https://sarthi-be.onrender.com"
+).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   /* config options here */
   async rewrites() {
     return [
       {
         source: "/api/:path*",
-        destination: "https://sarthi-be.onrender.com/api/:path*",
+        destination: `${apiBaseUrl}/:path*`,
       },
     ];
   },
